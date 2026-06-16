@@ -21,19 +21,19 @@ def run_sql_select_statement(sql_statement):
     if not records:
         return "No results found."
     
-    # Get column names
+    # Get noms columns
     column_names = [description[0] for description in cursor.description]
     
-    # Calculate column widths
+    # Calculer column widths
     col_widths = [len(name) for name in column_names]
     for row in records:
         for i, value in enumerate(row):
             col_widths[i] = max(col_widths[i], len(str(value)))
     
-    # Format the results
+    # Formater results
     result_str = ""
     
-    # Add header
+    # Add+ header
     header = " | ".join(name.ljust(width) for name, width in zip(column_names, col_widths))
     result_str += header + "\n"
     result_str += "-" * len(header) + "\n"
